@@ -45,54 +45,23 @@ Every morning at 09:00 IST the pipeline pulls fresh stats for 9 data creators fr
 
 <div align="center">
 
-### YouTube Creators Analytics
 <img width="100%" alt="YouTube Creators Analytics" src="https://github.com/user-attachments/assets/1658e18e-205c-4003-86cf-a2e19507d5ff" />
-
 <br><br>
 
-### Channel Benchmark
 <img width="100%" alt="Channel Benchmark" src="https://github.com/user-attachments/assets/85da2de0-1cab-467b-a485-048928657735" />
-
 <br><br>
 
-### Content Performance
 <img width="100%" alt="Content Performance" src="https://github.com/user-attachments/assets/b156cc70-e4f2-45d1-99c4-5d59a5ea4b08" />
-
 <br><br>
 
-### Publishing & Growth
 <img width="100%" alt="Publishing and Growth" src="https://github.com/user-attachments/assets/f5918c7d-8432-4fc0-af75-79f6b626d203" />
 
 </div>
 
----
-
-## Design
-
-Dark green and bright green. Same palette across the logo, banner, README and daily email.
-
-| Role | Hex | Used for |
-|:--|:--|:--|
-| **Background** | `#1E3930` | Logo field, banner |
-| **Deep green** | `#0A2A21` | Badge labels, email header |
-| **Accent green** | `#3DDC84` | Title, badges, buttons, highlights |
-| **Mint** | `#D9F5E5` | Icons, soft text |
-
----
-
 ## The daily email
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/97e373a4-1e52-434a-94e5-03b75aca30f1" />
 
-Every run ends with an HTML report in your inbox, styled green to match the repo. A failed run sends a red **FAILED** email with a link to the log, so a broken pipeline never goes unnoticed.
 
-| Block | What it shows |
-|:--|:--|
-| **KPI cards** | Channels, total subscribers, total views, videos tracked, each with the change since the previous snapshot |
-| **Top 5 channels** | Ranked by subscribers |
-| **Top movers** | Channels with the most views gained between the last two snapshots |
-| **Top new videos** | Best performing uploads from the last 7 days |
-| **Buttons** | Run log, repo, and a direct dashboard download |
-
-> Preview it locally without sending anything: `DRY_RUN=1 python python/send_report.py` writes `email_preview.html`.
 
 ---
 
@@ -104,7 +73,6 @@ Every run ends with an HTML report in your inbox, styled green to match the repo
 | Which videos perform best on views, likes and comments? | `youtube_videos.csv` |
 | How fast is each channel growing day over day? | `youtube_history.csv` |
 
-**Creators tracked:** codebasics, Alex The Analyst, techTFQ, Bas Dohmen | Data Training, LearnWidGiggs, Krish Naik, Darshil Parmar, Ankit Bansal, Analytics with Nags.
 
 ---
 
@@ -346,19 +314,6 @@ Raw URLs never change. Same link, new contents, so the layout stays as you built
 
 </details>
 
----
-
-## Roadmap
-
-- [x] Daily automated ETL with safe writes
-- [x] Daily HTML email report with failure alerts
-- [x] 4 page Power BI dashboard
-- [ ] More creators and a category dimension
-- [ ] Engagement rate and upload frequency metrics
-- [ ] Data quality checks inside the ETL
-- [ ] Live web version of the report
-
----
 
 ## Tech stack
 
