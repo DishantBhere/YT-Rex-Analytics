@@ -19,14 +19,14 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-LOGO = ROOT / "dishantlogo.png"  # logo path, change if you store it elsewhere le beta
+LOGO = ROOT / "dishantlogo.png"  # logo path, change if you store it elsewhere
 PBIX = ROOT / "powerbi" / "YT_Creator_Analytics.pbix"
 
-# palette: midnight black, pure white, green
+# palette: midnight black, pure white, light green accent, dark green surface
 BLACK = "#0A0B10"
 WHITE = "#FFFFFF"
-GREEN = "#1E3930"
-HEAD = "#1E3930"       # header and footer bg
+GREEN = "#65D873"      # accent: labels, badge, borders, links
+HEAD = "#1E3930"       # dark green: page bg, header, footer
 GREEN_DK = "#2F9E41"   # darker green, readable on white
 MUTED = "#6B7280"
 BORDER = "#E2E8E3"
@@ -210,11 +210,11 @@ def build_html(status, trigger, repo, run_url, logo_src=None, attached=False):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1.0">'
             f'<meta name="color-scheme" content="light only"><title>YT-AUTO Creator Analytics</title></head>'
-            f'<body style="margin:0;padding:0;background:{GREEN};">'
-            f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="{GREEN}" style="background:{GREEN};"><tr>'
+            f'<body style="margin:0;padding:0;background:{HEAD};">'
+            f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="{HEAD}" style="background:{HEAD};"><tr>'
             f'<td align="center" style="padding:32px 12px;">'
             f'<table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;'
-            f'background:{WHITE};border:2px solid {BLACK};border-radius:14px;border-collapse:separate;'
+            f'background:{WHITE};border:2px solid {GREEN};border-radius:14px;border-collapse:separate;'
             f'overflow:hidden;font-family:{FONT};color:{BLACK};">'
             f'{head}{body}{foot}</table></td></tr></table></body></html>')
 
