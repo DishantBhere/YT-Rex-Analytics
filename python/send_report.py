@@ -134,7 +134,7 @@ def build_html(status, trigger, repo, run_url, logo_src=None, attached=False):
 
     logo = (
         f'<td width="150" align="right" valign="middle" style="padding-left:20px;">'
-        f'<img src="{escape(logo_src)}" width="150" alt="YT-REX-Analytics" '
+        f'<img src="{escape(logo_src)}" width="150" alt="YT-REX-ANALYTICS" '
         f'style="display:block;border:0;width:150px;height:auto;"></td>'
         if logo_src else ""
     )
@@ -143,7 +143,7 @@ def build_html(status, trigger, repo, run_url, logo_src=None, attached=False):
         f'<tr><td bgcolor="{HEAD}" style="background:{HEAD};padding:30px 34px 28px;'
         f'border-bottom:5px solid {GREEN};"><table width="100%" cellpadding="0" cellspacing="0"><tr>'
         f'<td valign="middle">'
-        f'<div style="font-size:11px;color:{GREEN};letter-spacing:2px;font-weight:800;">YT-REX-Analytics</div>'
+        f'<div style="font-size:11px;color:{GREEN};letter-spacing:2px;font-weight:800;">YT-REX-ANALYTICS</div>'
         f'<div style="font-size:28px;line-height:34px;font-weight:800;color:{WHITE};padding-top:7px;">'
         f'Creator Analytics</div>'
         f'<div style="padding-top:18px;"><span style="background:{badge_bg};color:{badge_fg};'
