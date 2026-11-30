@@ -12,7 +12,7 @@
 ![License](https://img.shields.io/badge/LICENSE-MIT-3DDC84?style=for-the-badge&labelColor=0A2A21)
 
 ### Tracks the creators worth watching. Every morning. Hands free.
-
+[![LIVE SITE](https://img.shields.io/badge/LIVE%20SITE%20%E2%86%97-3DDC84?style=for-the-badge&labelColor=0A2A21&logo=githubpages&logoColor=D9F5E5)](https://dishantbhere.github.io/YT-Rex-Analytics/)
 [![DOWNLOAD DASHBOARD](https://img.shields.io/badge/DOWNLOAD%20DASHBOARD%20%E2%86%93-3DDC84?style=for-the-badge&labelColor=0A2A21&logo=powerbi&logoColor=D9F5E5)](https://github.com/DishantBhere/YT-Rex-Analytics/raw/main/powerbi/YT_Creator_Analytics.pbix)
 [![OVERVIEW](https://img.shields.io/badge/OVERVIEW-0A2A21?style=for-the-badge&labelColor=3DDC84)](#overview)
 [![PREVIEW](https://img.shields.io/badge/PREVIEW-0A2A21?style=for-the-badge&labelColor=3DDC84)](#dashboard-preview)
@@ -80,6 +80,7 @@ Every morning at 09:00 IST the pipeline pulls fresh stats for 9 data creators fr
 
 <div align="center">
 
+[![LIVE SITE](https://img.shields.io/badge/LIVE%20SITE%20%E2%86%97-3DDC84?style=for-the-badge&labelColor=0A2A21&logo=githubpages&logoColor=D9F5E5)](https://dishantbhere.github.io/YT-Rex-Analytics/)
 [![Download Dashboard](https://img.shields.io/badge/DOWNLOAD%20DASHBOARD-3DDC84?style=for-the-badge&labelColor=0A2A21&logo=powerbi&logoColor=D9F5E5)](https://github.com/DishantBhere/YT-Rex-Analytics/raw/main/powerbi/YT_Creator_Analytics.pbix)
 [![Datasets](https://img.shields.io/badge/DATASETS-3DDC84?style=for-the-badge&labelColor=0A2A21&logo=files&logoColor=D9F5E5)](https://github.com/DishantBhere/YT-Rex-Analytics/tree/main/data)
 [![GitHub Actions](https://img.shields.io/badge/GITHUB%20ACTIONS-3DDC84?style=for-the-badge&labelColor=0A2A21&logo=githubactions&logoColor=D9F5E5)](https://github.com/DishantBhere/YT-Rex-Analytics/actions)
