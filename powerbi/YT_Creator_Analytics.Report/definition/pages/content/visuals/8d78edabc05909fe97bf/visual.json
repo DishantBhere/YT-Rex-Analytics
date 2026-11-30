@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8d78edabc05909fe97bf",
   "position": {
-    "x": 400.00113554101432,
+    "x": 345.65217391304344,
     "y": 0,
     "z": 4000,
-    "height": 52.325729939958265,
-    "width": 143.02366183588592,
+    "height": 52.173913043478258,
+    "width": 154.3478260869565,
     "tabOrder": 4000
   },
   "visual": {
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FF0010'"
+                      "Value": "'#FF8C00'"
                     }
                   }
                 }
@@ -68,6 +68,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Channel Name'"
+                }
+              }
             }
           }
         }
@@ -75,6 +82,35 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FF8C00'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fb3cfeec855e11718cc3",
   "position": {
-    "x": 1132.56135470043,
+    "x": 493.4959349593496,
     "y": 0,
-    "z": 4000,
+    "z": 3000,
     "height": 54.651317937289747,
     "width": 146.51204383188315,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -62,8 +62,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#FF0010'"
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
                     }
                   }
                 }
@@ -80,7 +81,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFBD00'"
+                      "Value": "'#FF1B06'"
                     }
                   }
                 }
@@ -92,12 +93,20 @@
       "items": [
         {
           "properties": {
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#FFBD00'"
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0.2
                     }
                   }
                 }
@@ -112,6 +121,19 @@
                       "Percent": 0
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "pendingChangesIcon": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

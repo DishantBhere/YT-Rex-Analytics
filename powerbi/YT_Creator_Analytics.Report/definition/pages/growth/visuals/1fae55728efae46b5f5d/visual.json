@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1fae55728efae46b5f5d",
   "position": {
-    "x": 20,
-    "y": 10,
+    "x": 0,
+    "y": 1,
     "z": 1000,
-    "height": 44,
-    "width": 760,
+    "height": 53,
+    "width": 780,
     "tabOrder": 1000
   },
   "visual": {
@@ -21,9 +21,9 @@
                   {
                     "value": "Publishing & Growth",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontSize": "22pt",
-                      "color": "#FF0010",
-                      "fontWeight": "bold"
+                      "color": "#00f719"
                     }
                   }
                 ]

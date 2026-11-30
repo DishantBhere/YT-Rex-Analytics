@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "640ce1271777b9f3ae4a",
   "position": {
     "x": 0,
-    "y": 81.395579906601753,
-    "z": 5000,
-    "height": 91.8607258945934,
-    "width": 129.07013385189705,
-    "tabOrder": 5000
+    "y": 71.9047619047619,
+    "z": 4000,
+    "height": 74,
+    "width": 100.5,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -46,6 +46,47 @@
                       "Percent": 0
                     }
                   }
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "23D"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -156,7 +197,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "18D"
                 }
               }
             },

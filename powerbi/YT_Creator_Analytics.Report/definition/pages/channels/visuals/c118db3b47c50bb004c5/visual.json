@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c118db3b47c50bb004c5",
   "position": {
     "x": 0,
@@ -22,8 +22,8 @@
                     "value": "Channel Benchmark",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "22pt",
-                      "color": "#ff0010"
+                      "fontSize": "20pt",
+                      "color": "#00d9ff"
                     }
                   }
                 ]

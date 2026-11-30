@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2adef545333de1b21a7b",
   "position": {
-    "x": 20,
-    "y": 50,
-    "z": 2000,
-    "height": 24,
-    "width": 760,
-    "tabOrder": 2000
+    "x": 0,
+    "y": 50.40650406504065,
+    "z": 1000,
+    "height": 23.577235772357724,
+    "width": 779.67479674796743,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,8 +21,9 @@
                   {
                     "value": "Source: GitHub raw CSVs (YT-AUTO) | channels, videos, daily history",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#a0a0a0"
+                      "fontStyle": "italic",
+                      "fontSize": "10.5pt",
+                      "color": "#333333"
                     }
                   }
                 ]

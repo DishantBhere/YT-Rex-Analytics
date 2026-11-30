@@ -13,8 +13,9 @@
             "solid": {
               "color": {
                 "expr": {
-                  "Literal": {
-                    "Value": "'#121212'"
+                  "ThemeDataColor": {
+                    "ColorId": 1,
+                    "Percent": 0
                   }
                 }
               }

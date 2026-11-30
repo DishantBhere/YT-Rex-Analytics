@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "edb2a267e03faafa6a79",
   "position": {
-    "x": 20,
-    "y": 50,
+    "x": 0,
+    "y": 41.304347826086953,
     "z": 2000,
-    "height": 24,
-    "width": 760,
+    "height": 32.608695652173914,
+    "width": 780.43478260869563,
     "tabOrder": 2000
   },
   "visual": {
@@ -21,8 +21,10 @@
                   {
                     "value": "What works: titles, likes, comments, winners",
                     "textStyle": {
+                      "fontWeight": "bold",
+                      "fontStyle": "italic",
                       "fontSize": "11pt",
-                      "color": "#a0a0a0"
+                      "color": "#ff8c00"
                     }
                   }
                 ]
