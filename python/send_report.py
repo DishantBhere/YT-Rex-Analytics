@@ -7,6 +7,7 @@ import os
 import smtplib
 import ssl
 from datetime import datetime, timedelta, timezone
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from html import escape
@@ -16,8 +17,18 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+LOGO = ROOT / "download.jpg"  # logo path, change if you store it elsewhere
 
-RED, DARK, IVORY, GREY = "#FF0000", "#0F0F0F", "#F5F1E8", "#8A8A8A"
+# palette: midnight black, pure white, green
+BLACK = "#0A0B10"
+WHITE = "#FFFFFF"
+GREEN = "#65D873"
+GREEN_DK = "#2F9E41"   # darker green, readable on white
+MUTED = "#6B7280"
+BORDER = "#E2E8E3"
+DIVIDER = "#EEF1EE"
+SOFT = "#F6F8F6"
+FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -60,58 +71,91 @@ def growth(hist):
 
 def card(label, value, sub=""):
     return (
-        f'<td align="center" style="background:{DARK};border:1px solid #2a2a2a;border-radius:8px;padding:14px 8px;width:25%">'
-        f'<div style="color:{GREY};font-size:11px;letter-spacing:1px;text-transform:uppercase">{escape(label)}</div>'
-        f'<div style="color:{IVORY};font-size:22px;font-weight:700;margin-top:4px">{escape(value)}</div>'
-        f'<div style="color:{RED};font-size:11px;margin-top:2px">{escape(sub)}</div></td>'
+        f'<td width="25%" valign="top" style="padding:0 5px;">'
+        f'<table width="100%" cellpadding="0" cellspacing="0" style="background:{WHITE};'
+        f'border:1px solid {BORDER};border-top:4px solid {GREEN};border-radius:8px;'
+        f'border-collapse:separate;"><tr><td valign="top" style="padding:15px 12px;">'
+        f'<div style="font-size:9px;color:{MUTED};text-transform:uppercase;white-space:nowrap;'
+        f'letter-spacing:1px;font-weight:800;">{escape(label)}</div>'
+        f'<div style="font-size:22px;line-height:30px;font-weight:800;color:{BLACK};'
+        f'padding-top:6px;white-space:nowrap;">{escape(value)}</div>'
+        f'<div style="font-size:11px;font-weight:700;color:{GREEN_DK};padding-top:2px;'
+        f'white-space:nowrap;">{escape(sub)}</div>'
+        f'</td></tr></table></td>'
     )
 
 
 def section(title):
-    return (f'<tr><td style="padding:22px 24px 8px;color:{RED};font-size:13px;font-weight:700;'
-            f'letter-spacing:1px;text-transform:uppercase">{escape(title)}</td></tr>')
+    return (
+        f'<tr><td style="padding:30px 30px 11px;"><div style="padding-bottom:8px;'
+        f'border-bottom:2px solid {GREEN};font-size:11px;font-weight:900;color:{BLACK};'
+        f'text-transform:uppercase;letter-spacing:1.5px;">{escape(title)}</div></td></tr>'
+    )
 
 
 def table(headers, rows):
     th = "".join(
-        f'<th align="{"left" if i == 0 else "right"}" style="padding:8px;color:{GREY};font-size:11px;'
-        f'border-bottom:1px solid #2a2a2a;text-transform:uppercase">{escape(h)}</th>'
+        f'<th align="{"left" if i == 0 else "right"}" style="padding:12px 14px;color:{MUTED};'
+        f'font-size:10px;letter-spacing:1px;background:{SOFT};border-bottom:1px solid {BORDER};'
+        f'text-transform:uppercase;font-weight:800;">{escape(h)}</th>'
         for i, h in enumerate(headers))
     body = ""
-    for r in rows:
+    n = len(rows)
+    for k, r in enumerate(rows):
+        b = "" if k == n - 1 else f"border-bottom:1px solid {DIVIDER};"
         tds = "".join(
-            f'<td align="{"left" if i == 0 else "right"}" style="padding:9px 8px;color:{IVORY};font-size:13px;'
-            f'border-bottom:1px solid #1d1d1d">{escape(str(c))}</td>' for i, c in enumerate(r))
+            f'<td align="{"left" if i == 0 else "right"}" style="padding:13px 14px;'
+            f'color:{BLACK};font-size:13px;font-weight:{700 if i == 0 else 600};{b}">'
+            f'{escape(str(c))}</td>' for i, c in enumerate(r))
         body += f"<tr>{tds}</tr>"
-    return (f'<tr><td style="padding:0 24px"><table width="100%" cellpadding="0" cellspacing="0" '
-            f'style="border-collapse:collapse"><tr>{th}</tr>{body}</table></td></tr>')
+    return (
+        f'<tr><td style="padding:0 30px;"><table width="100%" cellpadding="0" cellspacing="0" '
+        f'style="background:{WHITE};border:1px solid {BORDER};border-radius:8px;'
+        f'border-collapse:separate;overflow:hidden;"><tr>{th}</tr>{body}</table></td></tr>'
+    )
 
 
-def button(text, url, bg):
-    return (f'<a href="{escape(url)}" style="background:{bg};color:#fff;text-decoration:none;font-size:13px;'
-            f'font-weight:700;padding:11px 18px;border-radius:6px;display:inline-block;margin:0 6px">{escape(text)}</a>')
+def button(text, url, bg, fg):
+    return (f'<a href="{escape(url)}" style="background:{bg};border:2px solid {bg};color:{fg};'
+            f'text-decoration:none;font-size:13px;font-weight:800;padding:12px 22px;'
+            f'border-radius:7px;display:inline-block;margin:0 5px;">{escape(text)}</a>')
 
 
-def build_html(status, trigger, repo, run_url):
+def build_html(status, trigger, repo, run_url, logo_src=None):
     now = datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST")
     ok = status.lower() == "success"
-    badge_bg = "#1f8f4e" if ok else RED
+    badge_bg = GREEN if ok else "#4B4D52"
+    badge_fg = BLACK if ok else WHITE
     badge = "SUCCESS" if ok else "FAILED"
 
+    logo = (
+        f'<td width="104" align="right" valign="middle" style="padding-left:20px;">'
+        f'<img src="{escape(logo_src)}" width="104" height="104" alt="YT-AUTO" '
+        f'style="display:block;border:0;width:104px;height:104px;border-radius:16px;"></td>'
+        if logo_src else ""
+    )
+
     head = (
-        f'<tr><td style="padding:24px;border-bottom:3px solid {RED}">'
-        f'<table width="100%"><tr><td style="color:{IVORY};font-size:20px;font-weight:800">YT-AUTO '
-        f'<span style="color:{RED}">Creator Analytics</span></td>'
-        f'<td align="right"><span style="background:{badge_bg};color:#fff;font-size:11px;font-weight:700;'
-        f'padding:5px 10px;border-radius:12px">{badge}</span></td></tr>'
-        f'<tr><td colspan="2" style="color:{GREY};font-size:12px;padding-top:6px">{escape(now)} · trigger: {escape(trigger)}</td></tr>'
-        f'</table></td></tr>')
+        f'<tr><td bgcolor="{BLACK}" style="background:{BLACK};padding:30px 34px 28px;'
+        f'border-bottom:5px solid {GREEN};"><table width="100%" cellpadding="0" cellspacing="0"><tr>'
+        f'<td valign="middle">'
+        f'<div style="font-size:11px;color:{GREEN};letter-spacing:2px;font-weight:800;">YT-AUTO</div>'
+        f'<div style="font-size:28px;line-height:34px;font-weight:800;color:{WHITE};padding-top:7px;">'
+        f'Creator Analytics</div>'
+        f'<div style="padding-top:18px;"><span style="background:{badge_bg};color:{badge_fg};'
+        f'font-size:10px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:20px;">{badge}</span>'
+        f'<span style="color:#A9ADB5;font-size:12px;padding-left:10px;">{escape(now)} &middot; '
+        f'trigger: {escape(trigger)}</span></div></td>'
+        f'{logo}</tr></table></td></tr>')
 
     body = ""
     if not ok:
-        body = (f'<tr><td style="padding:24px;color:{IVORY};font-size:14px;line-height:1.6">'
-                f'Daily ETL <b style="color:{RED}">failed</b>. CSVs were not updated. '
-                f'Open the run log to see the error.</td></tr>')
+        body = (f'<tr><td style="padding:24px 30px 0;"><table width="100%" cellpadding="0" cellspacing="0" '
+                f'style="background:{SOFT};border:1px solid {BORDER};border-left:4px solid {BLACK};'
+                f'border-radius:5px;border-collapse:separate;"><tr>'
+                f'<td style="padding:14px 16px;color:{BLACK};font-size:14px;line-height:21px;">'
+                f'Daily ETL <b>failed</b>. CSVs were not updated. '
+                f'Open the run log to see the error.</td></tr></table></td></tr>')
     else:
         ch, vid, hist = load()
         g, last, prev = growth(hist)
@@ -119,7 +163,7 @@ def build_html(status, trigger, repo, run_url):
         d_subs = int(g["dSubs"].sum()) if g is not None else None
         d_views = int(g["dViews"].sum()) if g is not None else None
 
-        body += ('<tr><td style="padding:20px 24px 0"><table width="100%" cellpadding="0" cellspacing="6"><tr>'
+        body += ('<tr><td style="padding:26px 25px 0"><table width="100%" cellpadding="0" cellspacing="0"><tr>'
                  + card("Channels", str(len(ch)), f"snapshot {last}")
                  + card("Subscribers", fmt(tot_subs), delta_txt(d_subs) + " vs prev")
                  + card("Total views", fmt(tot_views), delta_txt(d_views) + " vs prev")
@@ -133,33 +177,42 @@ def build_html(status, trigger, repo, run_url):
 
         if g is not None:
             rise = g.sort_values("dViews", ascending=False).head(5)
-            body += section(f"Top movers by views · {prev} → {last}")
+            body += section(f"Top movers by views \u00b7 {prev} \u2192 {last}")
             body += table(["Channel", "Views gained", "Subs gained"],
                           [(r.Channel_Name, delta_txt(int(r.dViews)), delta_txt(int(r.dSubs))) for r in rise.itertuples()])
         else:
-            body += (f'<tr><td style="padding:16px 24px;color:{GREY};font-size:12px">'
+            body += (f'<tr><td style="padding:16px 30px;color:{MUTED};font-size:12px">'
                      f'Growth section appears after 2+ daily snapshots.</td></tr>')
 
         cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
         recent = vid[vid["Published_date"] >= cutoff].sort_values("Views", ascending=False).head(5)
         if not recent.empty:
-            body += section("Top new videos · last 7 days")
+            body += section("Top new videos \u00b7 last 7 days")
             body += table(["Video", "Views", "Likes"],
-                          [((r.VideoTitle[:55] + "…") if len(r.VideoTitle) > 55 else r.VideoTitle,
+                          [((r.VideoTitle[:55] + "\u2026") if len(r.VideoTitle) > 55 else r.VideoTitle,
                             fmt(r.Views), fmt(r.Likes)) for r in recent.itertuples()])
 
     pbix = f"https://github.com/{repo}/raw/main/powerbi/YT_Creator_Analytics.pbix"
-    btns = button("View run log", run_url, "#2a2a2a") + button("Open repo", f"https://github.com/{repo}", "#2a2a2a")
+    btns = button("View run log", run_url, BLACK, WHITE) + button("Open repo", f"https://github.com/{repo}", BLACK, WHITE)
     if ok:
-        btns += button("Download dashboard", pbix, RED)
-    foot = (f'<tr><td align="center" style="padding:26px 24px">{btns}</td></tr>'
-            f'<tr><td align="center" style="padding:0 24px 24px;color:{GREY};font-size:11px">'
-            f'Auto-sent by GitHub Actions · YT-AUTO</td></tr>')
+        btns += button("Download dashboard", pbix, GREEN, BLACK)
+    foot = (f'<tr><td align="center" style="padding:34px 30px 26px">{btns}</td></tr>'
+            f'<tr><td align="center" bgcolor="{BLACK}" style="background:{BLACK};padding:24px 30px 28px;'
+            f'border-top:4px solid {GREEN};color:#A9ADB5;font-size:10px;line-height:15px;">'
+            f'Auto-sent by <strong style="color:{WHITE};">GitHub Actions</strong> &middot; '
+            f'<a href="https://github.com/DishantBhere" style="color:{GREEN};text-decoration:none;'
+            f'font-weight:800;">Dishant Bhere</a></td></tr>')
 
-    return (f'<!DOCTYPE html><html><body style="margin:0;background:#000;padding:20px 0">'
-            f'<table align="center" width="640" cellpadding="0" cellspacing="0" '
-            f'style="background:{DARK};border-radius:10px;font-family:Segoe UI,Arial,sans-serif;max-width:640px">'
-            f'{head}{body}{foot}</table></body></html>')
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+            f'<meta name="color-scheme" content="light only"><title>YT-AUTO Creator Analytics</title></head>'
+            f'<body style="margin:0;padding:0;background:{WHITE};">'
+            f'<table width="100%" cellpadding="0" cellspacing="0" style="background:{WHITE};"><tr>'
+            f'<td align="center" style="padding:32px 12px;">'
+            f'<table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;'
+            f'background:{WHITE};border:2px solid {BLACK};border-radius:14px;border-collapse:separate;'
+            f'overflow:hidden;font-family:{FONT};color:{BLACK};">'
+            f'{head}{body}{foot}</table></td></tr></table></body></html>')
 
 
 def main():
@@ -167,9 +220,13 @@ def main():
     trigger = os.environ.get("TRIGGER", "manual")
     repo = os.environ.get("REPO", "DishantBhere/YT-AUTO")
     run_url = os.environ.get("RUN_URL", f"https://github.com/{repo}/actions")
-    html = build_html(status, trigger, repo, run_url)
 
-    if os.environ.get("DRY_RUN") == "1":
+    has_logo = LOGO.exists()
+    dry = os.environ.get("DRY_RUN") == "1"
+    logo_src = (LOGO.name if dry else "cid:logo") if has_logo else None
+    html = build_html(status, trigger, repo, run_url, logo_src)
+
+    if dry:
         out = ROOT / "email_preview.html"
         out.write_text(html, encoding="utf-8")
         print(f"preview written: {out}")
@@ -179,11 +236,18 @@ def main():
     if not (user and pw and to):
         raise SystemExit("MAIL_USER / MAIL_PASS / MAIL_TO missing")
 
-    subject = f"[YT-AUTO] {'Daily report' if status.lower() == 'success' else 'ETL FAILED'} · {datetime.now(IST):%d %b %Y}"
-    msg = MIMEMultipart("alternative")
+    subject = f"[YT-AUTO] {'Daily report' if status.lower() == 'success' else 'ETL FAILED'} \u00b7 {datetime.now(IST):%d %b %Y}"
+    msg = MIMEMultipart("related")
     msg["Subject"], msg["From"], msg["To"] = subject, f"YT-AUTO Bot <{user}>", to
-    msg.attach(MIMEText("HTML email. Open in an HTML-capable client.", "plain"))
-    msg.attach(MIMEText(html, "html", "utf-8"))
+    alt = MIMEMultipart("alternative")
+    alt.attach(MIMEText("HTML email. Open in an HTML-capable client.", "plain"))
+    alt.attach(MIMEText(html, "html", "utf-8"))
+    msg.attach(alt)
+    if has_logo:
+        img = MIMEImage(LOGO.read_bytes(), _subtype="jpeg")
+        img.add_header("Content-ID", "<logo>")
+        img.add_header("Content-Disposition", "inline", filename=LOGO.name)
+        msg.attach(img)
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
         s.login(user, pw)
