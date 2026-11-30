@@ -19,13 +19,13 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-LOGO = ROOT / "dishantlogo.png"  # logo path, change if you store it elsewhere
+LOGO = ROOT / "dishantlogo.png"  # logo path, change if you store it elsewhere le beta
 PBIX = ROOT / "powerbi" / "YT_Creator_Analytics.pbix"
 
 # palette: midnight black, pure white, green
 BLACK = "#0A0B10"
 WHITE = "#FFFFFF"
-GREEN = "#65D873"
+GREEN = "#1E3930"
 HEAD = "#1E3930"       # header and footer bg
 GREEN_DK = "#2F9E41"   # darker green, readable on white
 MUTED = "#6B7280"
@@ -148,8 +148,7 @@ def build_html(status, trigger, repo, run_url, logo_src=None, attached=False):
         f'Creator Analytics</div>'
         f'<div style="padding-top:18px;"><span style="background:{badge_bg};color:{badge_fg};'
         f'font-size:10px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:20px;">{badge}</span>'
-        f'<span style="color:#A9ADB5;font-size:12px;padding-left:10px;">{escape(now)} &middot; '
-        f'trigger: {escape(trigger)}</span></div></td>'
+        f'<span style="color:#A9ADB5;font-size:12px;padding-left:10px;">{escape(now)}</span></div></td>'
         f'{logo}</tr></table></td></tr>')
 
     body = ""
