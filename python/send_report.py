@@ -7,6 +7,8 @@ import os
 import smtplib
 import ssl
 from datetime import datetime, timedelta, timezone
+from email import encoders
+from email.mime.base import MIMEBase
 from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -17,7 +19,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-LOGO = ROOT / "download.jpg"  # logo path, change if you store it elsewhere
+LOGO = ROOT / "dishantlogo.png"  # logo path, change if you store it elsewhere
+PBIX = ROOT / "powerbi" / "YT_Creator_Analytics.pbix"
 
 # palette: midnight black, pure white, green
 BLACK = "#0A0B10"
@@ -121,7 +124,7 @@ def button(text, url, bg, fg):
             f'border-radius:7px;display:inline-block;margin:0 5px;">{escape(text)}</a>')
 
 
-def build_html(status, trigger, repo, run_url, logo_src=None):
+def build_html(status, trigger, repo, run_url, logo_src=None, attached=False):
     now = datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST")
     ok = status.lower() == "success"
     badge_bg = GREEN if ok else "#4B4D52"
@@ -129,9 +132,9 @@ def build_html(status, trigger, repo, run_url, logo_src=None):
     badge = "SUCCESS" if ok else "FAILED"
 
     logo = (
-        f'<td width="104" align="right" valign="middle" style="padding-left:20px;">'
-        f'<img src="{escape(logo_src)}" width="104" height="104" alt="YT-AUTO" '
-        f'style="display:block;border:0;width:104px;height:104px;border-radius:16px;"></td>'
+        f'<td width="150" align="right" valign="middle" style="padding-left:20px;">'
+        f'<img src="{escape(logo_src)}" width="150" alt="YT-AUTO" '
+        f'style="display:block;border:0;width:150px;height:auto;"></td>'
         if logo_src else ""
     )
 
@@ -194,12 +197,13 @@ def build_html(status, trigger, repo, run_url, logo_src=None):
 
     pbix = f"https://github.com/{repo}/raw/main/powerbi/YT_Creator_Analytics.pbix"
     btns = button("View run log", run_url, BLACK, WHITE) + button("Open repo", f"https://github.com/{repo}", BLACK, WHITE)
-    if ok:
+    if ok and not attached:
         btns += button("Download dashboard", pbix, GREEN, BLACK)
+    note = "Full Power BI dashboard is attached.<br><br>" if (ok and attached) else ""
     foot = (f'<tr><td align="center" style="padding:34px 30px 26px">{btns}</td></tr>'
             f'<tr><td align="center" bgcolor="{BLACK}" style="background:{BLACK};padding:24px 30px 28px;'
             f'border-top:4px solid {GREEN};color:#A9ADB5;font-size:10px;line-height:15px;">'
-            f'Auto-sent by <strong style="color:{WHITE};">GitHub Actions</strong> &middot; '
+            f'{note}Auto-sent by <strong style="color:{WHITE};">GitHub Actions</strong> &middot; '
             f'<a href="https://github.com/DishantBhere" style="color:{GREEN};text-decoration:none;'
             f'font-weight:800;">Dishant Bhere</a></td></tr>')
 
@@ -224,7 +228,8 @@ def main():
     has_logo = LOGO.exists()
     dry = os.environ.get("DRY_RUN") == "1"
     logo_src = (LOGO.name if dry else "cid:logo") if has_logo else None
-    html = build_html(status, trigger, repo, run_url, logo_src)
+    has_pbix = status.lower() == "success" and PBIX.exists()
+    html = build_html(status, trigger, repo, run_url, logo_src, has_pbix)
 
     if dry:
         out = ROOT / "email_preview.html"
@@ -237,17 +242,25 @@ def main():
         raise SystemExit("MAIL_USER / MAIL_PASS / MAIL_TO missing")
 
     subject = f"[YT-AUTO] {'Daily report' if status.lower() == 'success' else 'ETL FAILED'} \u00b7 {datetime.now(IST):%d %b %Y}"
-    msg = MIMEMultipart("related")
+    msg = MIMEMultipart("mixed")
     msg["Subject"], msg["From"], msg["To"] = subject, f"YT-AUTO Bot <{user}>", to
+    rel = MIMEMultipart("related")
     alt = MIMEMultipart("alternative")
     alt.attach(MIMEText("HTML email. Open in an HTML-capable client.", "plain"))
     alt.attach(MIMEText(html, "html", "utf-8"))
-    msg.attach(alt)
+    rel.attach(alt)
     if has_logo:
-        img = MIMEImage(LOGO.read_bytes(), _subtype="jpeg")
+        img = MIMEImage(LOGO.read_bytes(), _subtype="png")
         img.add_header("Content-ID", "<logo>")
         img.add_header("Content-Disposition", "inline", filename=LOGO.name)
-        msg.attach(img)
+        rel.attach(img)
+    msg.attach(rel)
+    if has_pbix:
+        part = MIMEBase("application", "octet-stream")
+        part.set_payload(PBIX.read_bytes())
+        encoders.encode_base64(part)
+        part.add_header("Content-Disposition", "attachment", filename=PBIX.name)
+        msg.attach(part)
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
         s.login(user, pw)
