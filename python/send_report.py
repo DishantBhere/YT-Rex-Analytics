@@ -26,6 +26,7 @@ PBIX = ROOT / "powerbi" / "YT_Creator_Analytics.pbix"
 BLACK = "#0A0B10"
 WHITE = "#FFFFFF"
 GREEN = "#65D873"
+HEAD = "#1E3930"       # header and footer bg
 GREEN_DK = "#2F9E41"   # darker green, readable on white
 MUTED = "#6B7280"
 BORDER = "#E2E8E3"
@@ -139,7 +140,7 @@ def build_html(status, trigger, repo, run_url, logo_src=None, attached=False):
     )
 
     head = (
-        f'<tr><td bgcolor="{BLACK}" style="background:{BLACK};padding:30px 34px 28px;'
+        f'<tr><td bgcolor="{HEAD}" style="background:{HEAD};padding:30px 34px 28px;'
         f'border-bottom:5px solid {GREEN};"><table width="100%" cellpadding="0" cellspacing="0"><tr>'
         f'<td valign="middle">'
         f'<div style="font-size:11px;color:{GREEN};letter-spacing:2px;font-weight:800;">YT-AUTO</div>'
@@ -201,7 +202,7 @@ def build_html(status, trigger, repo, run_url, logo_src=None, attached=False):
         btns += button("Download dashboard", pbix, GREEN, BLACK)
     note = "Full Power BI dashboard is attached.<br><br>" if (ok and attached) else ""
     foot = (f'<tr><td align="center" style="padding:34px 30px 26px">{btns}</td></tr>'
-            f'<tr><td align="center" bgcolor="{BLACK}" style="background:{BLACK};padding:24px 30px 28px;'
+            f'<tr><td align="center" bgcolor="{HEAD}" style="background:{HEAD};padding:24px 30px 28px;'
             f'border-top:4px solid {GREEN};color:#A9ADB5;font-size:10px;line-height:15px;">'
             f'{note}Auto-sent by <strong style="color:{WHITE};">GitHub Actions</strong> &middot; '
             f'<a href="https://github.com/DishantBhere" style="color:{GREEN};text-decoration:none;'
@@ -210,8 +211,8 @@ def build_html(status, trigger, repo, run_url, logo_src=None, attached=False):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1.0">'
             f'<meta name="color-scheme" content="light only"><title>YT-AUTO Creator Analytics</title></head>'
-            f'<body style="margin:0;padding:0;background:{WHITE};">'
-            f'<table width="100%" cellpadding="0" cellspacing="0" style="background:{WHITE};"><tr>'
+            f'<body style="margin:0;padding:0;background:{GREEN};">'
+            f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="{GREEN}" style="background:{GREEN};"><tr>'
             f'<td align="center" style="padding:32px 12px;">'
             f'<table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;'
             f'background:{WHITE};border:2px solid {BLACK};border-radius:14px;border-collapse:separate;'
